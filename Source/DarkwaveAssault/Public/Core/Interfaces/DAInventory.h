@@ -1,0 +1,33 @@
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/Interface.h"
+#include "DAInventory.generated.h"
+
+DECLARE_MULTICAST_DELEGATE(FOnInventoryChanged)
+DECLARE_MULTICAST_DELEGATE_TwoParams(FOnAddedItem, const FName&, const uint32)
+DECLARE_MULTICAST_DELEGATE_TwoParams(FOnRemoveItem, const FName&, const uint32)
+
+UINTERFACE(MinimalAPI)
+class UDAInventory : public UInterface
+{
+    GENERATED_BODY()
+};
+
+class DARKWAVEASSAULT_API IDAInventory
+{
+    GENERATED_BODY()
+
+public:
+    virtual void AddItem(const FName& RowName, const uint32 Count = 1) = 0;
+    virtual const TMap<FName, uint32>& GetItems() const = 0;
+    virtual bool HasItem(const FName& RowName) const = 0;
+    virtual uint32 GetCountByRowName(const FName& RowName) const = 0;
+    virtual bool RemoveItem(const FName& RowName, const uint32 Count = 1) = 0;
+
+    virtual FOnInventoryChanged& OnInventoryChanged() = 0;
+    virtual FOnAddedItem& OnAddedItem() = 0;
+    virtual FOnRemoveItem& OnRemoveItem() = 0;
+};
