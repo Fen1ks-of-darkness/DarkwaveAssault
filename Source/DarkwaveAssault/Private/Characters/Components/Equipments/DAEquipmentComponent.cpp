@@ -7,11 +7,14 @@
 void UDAEquipmentComponent::ToggleEquip(const FName& RowName)
 {
     const bool bIsNeedEquip = !RowName.IsEqual(EquippedItemRowName);
+
     if (IDAPlayerPawn* PlayerPawn = Cast<IDAPlayerPawn>(GetOwner()))
     {
         PlayerPawn->UnEquipAllItems();
     }
+
     UnEquip();
+
     if (bIsNeedEquip)
     {
         Equip(RowName);
@@ -23,10 +26,7 @@ void UDAEquipmentComponent::UnEquip()
     if (IsValid(EquippedActor))
     {
         EquippedActor->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
-        EquippedActor->Destroy();
         EquippedActor->SetActorHiddenInGame(true);
-        EquippedActor->SetLifeSpan(0.1f);
-        EquippedActor = nullptr;
     }
 
     EquippedItemRowName = NAME_None;
@@ -34,19 +34,39 @@ void UDAEquipmentComponent::UnEquip()
 
 void UDAEquipmentComponent::Equip(const FName& RowName)
 {
-    check(GetWorld());
-    EquippedActor = GetWorld()->SpawnActorDeferred<AActor>(EquippedActorClass, FTransform::Identity, GetOwner(),
-                                                           nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
-
-    if (EquippedActor)
+    if (EquippedActor && EquippedItemRowName == RowName)
     {
-        EquippedActor->FinishSpawning(FTransform::Identity);
-        AttachActorToSceneComponent();
-        IDARowName* ItemRowName = Cast<IDARowName>(EquippedActor);
-        check(ItemRowName);
-        ItemRowName->SetRowName(RowName);
-        EquippedItemRowName = RowName;
+        EquippedActor->SetActorHiddenInGame(false);
+        return;
     }
+
+    AActor** CachedWeapon = CachedWeapons.Find(RowName);
+
+    if (CachedWeapon && *CachedWeapon)
+    {
+        EquippedActor = *CachedWeapon;
+        EquippedActor->SetActorHiddenInGame(false);
+        AttachActorToSceneComponent();
+    }
+    else
+    {
+        EquippedActor =
+            GetWorld()->SpawnActorDeferred<AActor>(EquippedActorClass, FTransform::Identity, GetOwner(), nullptr,
+                                                   ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+
+        if (EquippedActor)
+        {
+            EquippedActor->FinishSpawning(FTransform::Identity);
+            AttachActorToSceneComponent();
+            if (IDARowName* ItemRowName = Cast<IDARowName>(EquippedActor))
+            {
+                ItemRowName->SetRowName(RowName);
+            }
+            CachedWeapons.Add(RowName, EquippedActor);
+        }
+    }
+
+    EquippedItemRowName = RowName;
 }
 
 void UDAEquipmentComponent::AttachActorToSceneComponent(USceneComponent* InEquippedSceneComponent) const

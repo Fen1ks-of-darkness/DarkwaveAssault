@@ -9,8 +9,8 @@
 UENUM(BlueprintType)
 enum class EDAMovementType : uint8
 {
+    AIWalking,
     Walking,
-    Running,
     Sprinting,
     Crouch
 };

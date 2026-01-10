@@ -27,5 +27,5 @@ void UDAAmmoWidget::AmmoCountUpdate()
     int32 Max = Weapon->MagazineSize;
 
     CurrentAmmo->SetText(FText::AsNumber(Current));
-    AmmoNeedForReload->SetText(FText::AsNumber(Max));
+    WeaponMagazineSize->SetText(FText::AsNumber(Max));
 }

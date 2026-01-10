@@ -2,9 +2,9 @@
 
 #include "Characters/Components/DAAimingComponent.h"
 
-void UDAAimingComponent::SetAim(bool InbIsAiming)
+void UDAAimingComponent::SetAim(bool InIsAiming)
 {
-    bIsAiming = InbIsAiming;
+    bIsAiming = InIsAiming;
 }
 
 bool UDAAimingComponent::IsAiming()

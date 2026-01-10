@@ -34,6 +34,9 @@ private:
     USceneComponent* EquippedSceneComponent;
 
     UPROPERTY()
+    TMap<FName, AActor*> CachedWeapons;
+
+    UPROPERTY()
     AActor* EquippedActor;
 
     FName EquippedItemRowName;

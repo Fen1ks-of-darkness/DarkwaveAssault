@@ -9,6 +9,7 @@
 class ADAWeapon;
 
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnEquippedWeaponChanged, ADAWeapon*);
+DECLARE_MULTICAST_DELEGATE(FOnUnEquippedWeapon);
 
 UCLASS(Abstract)
 class DARKWAVEASSAULT_API UDAWeaponEquipmentComponent : public UDAEquipmentComponent
@@ -17,6 +18,7 @@ class DARKWAVEASSAULT_API UDAWeaponEquipmentComponent : public UDAEquipmentCompo
 
 public:
     FOnEquippedWeaponChanged& OnEquippedWeaponChanged();
+    FOnUnEquippedWeapon& OnUnEquippedWeapon();
 
 protected:
     virtual void Equip(const FName& RowName) override;
@@ -25,6 +27,7 @@ protected:
 
 private:
     FOnEquippedWeaponChanged EquippedWeaponChangedEvent;
+    FOnUnEquippedWeapon UnEquippedWeaponEvent;
 
     ADAWeapon* Weapon;
 };

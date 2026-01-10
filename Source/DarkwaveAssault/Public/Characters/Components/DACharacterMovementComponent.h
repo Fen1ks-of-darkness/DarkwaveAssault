@@ -22,12 +22,12 @@ public:
 private:
     UPROPERTY(EditDefaultsOnly, Category = "Settings")
     TMap<EDAMovementType, float> Speeds{
-        {EDAMovementType::Walking, 100.0f},
-        {EDAMovementType::Running, 300.0f},
+        {EDAMovementType::AIWalking, 100.0f},
+        {EDAMovementType::Walking, 300.0f},
         {EDAMovementType::Sprinting, 400.0f},
         {EDAMovementType::Crouch, 150.0f}
     };
 
-    EDAMovementType MovementType = EDAMovementType::Running;
+    EDAMovementType MovementType = EDAMovementType::Walking;
     bool bCanMove = true;
 };

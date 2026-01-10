@@ -37,6 +37,7 @@ protected:
 
     virtual void NativeConstruct() override;
     void OnWeaponEquipped(ADAWeapon* InWeapon);
+    void UnEquippedWeaponEvent();
 
 private:
     UPROPERTY(EditDefaultsOnly, Category = "Settings")

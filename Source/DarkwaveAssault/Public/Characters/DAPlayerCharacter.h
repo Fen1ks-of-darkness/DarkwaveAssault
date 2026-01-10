@@ -15,7 +15,6 @@ class UDAEquipmentComponent;
 class UDAGunEquipmentComponent;
 class UDAMedicineEquipmentComponent;
 class USpringArmComponent;
-class UCurveFloat;
 struct FInputActionInstance;
 struct FInputActionValue;
 
@@ -27,8 +26,6 @@ class DARKWAVEASSAULT_API ADAPlayerCharacter final : public ADACharacter, public
 public:
     ADAPlayerCharacter(const FObjectInitializer& ObjInit);
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
-    virtual void AddControllerPitchInput(const float value) override;
-    virtual void AddControllerYawInput(const float value) override;
     virtual void Heal(const float InHeal) override;
     virtual UDAMedicineEquipmentComponent* GetMedicineEquipmentComponent() override;
     virtual float GetMaxHealth() const override;
@@ -65,10 +62,17 @@ protected:
     UPROPERTY()
     TArray<UDAEquipmentComponent*> AllEquipmentComponents;
 
+    UPROPERTY()
+    bool CharacterOrientRotationToMovement;
+
     UFUNCTION()
     virtual void UnEquipAllItems() override;
 
     virtual void BeginPlay() override;
+
+    bool SetOrientRotationToMovement(bool InCharacterRotateTowardsDirection);
+
+    bool bIsRunning = false;
 
 private:
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Input")
@@ -102,7 +106,7 @@ private:
     float CameraBoomLenghtDefault = 175.0f;
 
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Camera")
-    float CameraBoomLenghtZoom = 45.0f;
+    float CameraBoomLenghtAim = 45.0f;
 
     void OnEnteredInteractingActor(AActor* InteractingActor);
     void OnLeftInteractingActor(AActor* InteractingActor);

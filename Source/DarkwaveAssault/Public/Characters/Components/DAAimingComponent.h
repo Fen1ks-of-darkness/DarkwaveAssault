@@ -14,8 +14,8 @@ class DARKWAVEASSAULT_API UDAAimingComponent : public UDAActorComponent, public 
 
 public:
     UPROPERTY()
-    bool bIsAiming;
+    bool bIsAiming = false;
 
     virtual bool IsAiming() override;
-    virtual void SetAim(bool InbIsAiming);
+    virtual void SetAim(bool InIsAiming);
 };

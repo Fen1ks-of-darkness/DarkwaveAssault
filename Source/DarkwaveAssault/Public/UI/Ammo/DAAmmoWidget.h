@@ -26,7 +26,7 @@ protected:
     UTextBlock* Slash;
 
     UPROPERTY(meta = (BindWidget))
-    UTextBlock* AmmoNeedForReload;
+    UTextBlock* WeaponMagazineSize;
 
     virtual void NativePreConstruct() override;
 

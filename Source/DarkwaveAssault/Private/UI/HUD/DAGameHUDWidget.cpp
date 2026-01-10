@@ -52,6 +52,7 @@ void UDAGameHUDWidget::NativeConstruct()
 
     UDAGunEquipmentComponent* GunEquipment = Pawn->FindComponentByClass<UDAGunEquipmentComponent>();
     GunEquipment->OnEquippedWeaponChanged().AddUObject(this, &ThisClass::OnWeaponEquipped);
+    GunEquipment->OnUnEquippedWeapon().AddUObject(this, &ThisClass::UnEquippedWeaponEvent);
 
     AmmoWidget->Hide();
     PauseWidget->Hide();
@@ -61,4 +62,9 @@ void UDAGameHUDWidget::OnWeaponEquipped(ADAWeapon* InWeapon)
 {
     AmmoWidget->Show();
     AmmoWidget->SetWeapon(InWeapon);
+}
+
+void UDAGameHUDWidget::UnEquippedWeaponEvent()
+{
+    AmmoWidget->Hide();
 }

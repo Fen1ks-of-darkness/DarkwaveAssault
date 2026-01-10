@@ -6,6 +6,8 @@
 void UDAWeaponEquipmentComponent::UnEquip()
 {
     Super::UnEquip();
+
+    UnEquippedWeaponEvent.Broadcast();
 }
 
 void UDAWeaponEquipmentComponent::Equip(const FName& RowName)
@@ -28,4 +30,9 @@ void UDAWeaponEquipmentComponent::EquipWeapon(ADAWeapon* InWeapon)
 FOnEquippedWeaponChanged& UDAWeaponEquipmentComponent::OnEquippedWeaponChanged()
 {
     return EquippedWeaponChangedEvent;
+}
+
+FOnUnEquippedWeapon& UDAWeaponEquipmentComponent::OnUnEquippedWeapon()
+{
+    return UnEquippedWeaponEvent;
 }

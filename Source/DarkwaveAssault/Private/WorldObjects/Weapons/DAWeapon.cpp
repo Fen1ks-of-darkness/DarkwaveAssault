@@ -1,7 +1,8 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+﻿// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "WorldObjects/Weapons/DAWeapon.h"
 #include "Components/AudioComponent.h"
+#include "Characters/Components/DAAimingComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Core/Helpers/DAHelperFunctions.h"
 #include "Core/Helpers/DAItemHelper.h"
@@ -11,6 +12,7 @@
 ADAWeapon::ADAWeapon() : Super()
 {
     SkeletalMeshComponent = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("SkeletalMeshComponent"));
+    check(SkeletalMeshComponent);
     SetRootComponent(SkeletalMeshComponent);
     SetActorEnableCollision(false);
 }
@@ -37,6 +39,8 @@ FName ADAWeapon::GetRowName() const
 
 void ADAWeapon::StartFire()
 {
+    Fire();
+
     check(GetWorld());
     GetWorld()->GetTimerManager().SetTimer(TimerHandle, this, &ThisClass::Fire, FireRate, true);
 }
@@ -49,13 +53,22 @@ void ADAWeapon::StopFire()
 
 void ADAWeapon::Fire()
 {
-    check(InventoryOwner);
-    check(GetWorld());
+    AActor* OwnerCharacter = GetOwner();
+    AimingComponent = OwnerCharacter->FindComponentByClass<UDAAimingComponent>();
 
-    if (CurrentAmmoInMagazine <= 0)
+    check(AimingComponent);
+
+    if (!AimingComponent->IsAiming())
     {
         return;
     }
+
+    if (CurrentAmmoInMagazine == 0)
+    {
+        return;
+    }
+
+    check(GetWorld());
 
     Bullet = GetWorld()->SpawnActor<ADABullet>(GunBulletClass, FVector::ZeroVector, FRotator::ZeroRotator);
     check(Bullet);

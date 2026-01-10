@@ -7,7 +7,7 @@ void UDAPatrolComponent::Start(AAIController* InAIController)
 {
     Super::Start(InAIController);
 
-    SetMovementType(EDAMovementType::Walking);
+    SetMovementType(EDAMovementType::AIWalking);
     GetWorldTimerManager().SetTimer(TimerHandle, this, &ThisClass::GoToNextLocation, RandomDelay(), false, 0.3f);
 }
 

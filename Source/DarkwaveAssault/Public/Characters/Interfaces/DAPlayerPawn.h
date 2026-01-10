@@ -24,5 +24,4 @@ public:
     virtual float GetMaxHealth() const = 0;
     virtual float GetCurrentHealth() const = 0;
     virtual UDAMedicineEquipmentComponent* GetMedicineEquipmentComponent() = 0;
-
 };

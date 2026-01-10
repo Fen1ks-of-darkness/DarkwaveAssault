@@ -12,6 +12,7 @@ DECLARE_MULTICAST_DELEGATE(FOnMagazineAmmo);
 
 class ADABullet;
 class IDAInventory;
+class UDAAimingComponent;
 
 UCLASS(Abstract)
 class DARKWAVEASSAULT_API ADAWeapon : public ADAWorldObjects, public IDARowName, public IDAFightingWeapon
@@ -22,8 +23,11 @@ public:
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Magazine")
     int32 MagazineSize = 30;
 
-    UPROPERTY(EditDefaultsOnly, Category = "Settings|Magazine")
+    UPROPERTY(BlueprintReadWrite, Category = "Settings|Magazine")
     int32 CurrentAmmoInMagazine = 0;
+
+    UPROPERTY()
+    UDAAimingComponent* AimingComponent;
 
     ADAWeapon();
     virtual void SetRowName(const FName& InRowName) override;
@@ -58,7 +62,7 @@ protected:
     ADABullet* Bullet;
 
     UPROPERTY(EditDefaultsOnly, Category = "Settings")
-    float FireRate = 0.2f;
+    float FireRate = 0.1f;
 
     virtual void BeginPlay() override;
 

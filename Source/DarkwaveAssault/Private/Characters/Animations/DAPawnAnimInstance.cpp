@@ -21,6 +21,7 @@ void UDAPawnAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 
         AController* Controller = Pawn->GetController();
         const FRotator ActorRotation = Pawn->GetActorRotation();
+
         if (Controller)
         {
             const FRotator ControllerRotation = Controller->GetControlRotation();
