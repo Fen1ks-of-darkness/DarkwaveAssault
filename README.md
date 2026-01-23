@@ -24,4 +24,4 @@ You special force operator. Your mission: exterminate the zombies.
 ## Link to demo of game
 
 #### Gameplay video
-[video](https://youtu.be/jDboDJ98f_A)
+[video](https://youtu.be/zY0_dou-bLw)
