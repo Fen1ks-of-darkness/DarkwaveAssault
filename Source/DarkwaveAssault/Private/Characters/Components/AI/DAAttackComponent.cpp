@@ -118,6 +118,7 @@ void UDAAttackComponent::ApplyDamage()
 
     check(InstigatorController);
     check(ControlledPawn);
+
     if (GetDistanceToTarget() < AttackRange)
     {
         UGameplayStatics::ApplyDamage(TargetActor, DamageAmount, InstigatorController, ControlledPawn, nullptr);

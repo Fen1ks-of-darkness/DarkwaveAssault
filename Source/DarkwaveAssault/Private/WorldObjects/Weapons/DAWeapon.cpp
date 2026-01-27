@@ -12,7 +12,6 @@
 ADAWeapon::ADAWeapon() : Super()
 {
     SkeletalMeshComponent = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("SkeletalMeshComponent"));
-    check(SkeletalMeshComponent);
     SetRootComponent(SkeletalMeshComponent);
     SetActorEnableCollision(false);
 }
@@ -70,6 +69,13 @@ void ADAWeapon::Fire()
 
     check(GetWorld());
 
+    // -- Bullet trace debug --
+    /*FVector Start = SkeletalMeshComponent->GetSocketLocation(GunBulletSocketName);
+    FVector Direction = SkeletalMeshComponent->GetSocketRotation(GunBulletSocketName).Vector();
+    FVector End = Start + Direction * 5000.f;
+    DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0f, 0, 2.0f);*/
+    // -- Bullet trace debug --
+
     Bullet = GetWorld()->SpawnActor<ADABullet>(GunBulletClass, FVector::ZeroVector, FRotator::ZeroRotator);
     check(Bullet);
     Bullet->SetOwner(GetOwner());
@@ -78,6 +84,15 @@ void ADAWeapon::Fire()
     Bullet->SetDamageAmount(FDAItemHelper::GetDamage(GetRowName()));
 
     if (!IsValid(Bullet)) return;
+
+    const FTransform BulletSocketTransform = SkeletalMeshComponent->GetSocketTransform(GunBulletSocketName);
+    const FVector BulletSocketLocation = BulletSocketTransform.GetLocation() + LocateParticle;
+    const FRotator BulletSocketRotation = BulletSocketTransform.Rotator() + RotateParticle;
+    const FVector BulletForwardVector = BulletSocketRotation.Vector();
+    const FVector BulletSpawnLocation = BulletSocketLocation + BulletForwardVector * 8.0f;
+
+    UGameplayStatics::SpawnEmitterAttached(WeaponParticle, SkeletalMeshComponent, GunBulletSocketName,
+                                           BulletSpawnLocation, BulletSocketRotation, EAttachLocation::KeepWorldPosition);
 
     Bullet->Fire();
 

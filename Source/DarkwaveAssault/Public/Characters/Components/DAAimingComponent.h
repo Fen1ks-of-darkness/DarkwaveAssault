@@ -13,7 +13,7 @@ class DARKWAVEASSAULT_API UDAAimingComponent : public UDAActorComponent, public 
     GENERATED_BODY()
 
 public:
-    UPROPERTY()
+    UPROPERTY(BlueprintReadWrite, Category = "Settings")
     bool bIsAiming = false;
 
     virtual bool IsAiming() override;

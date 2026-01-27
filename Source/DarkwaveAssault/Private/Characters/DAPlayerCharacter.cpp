@@ -26,7 +26,7 @@ void ADAPlayerCharacter::BeginPlay()
     check(InteractComponent);
     InteractComponent->Start(CameraComponent);
 
-    // Restore player state from GameInstance, when player click "Load game" in game
+    // Restore player state from GameInstance when player click "Load game" in game
     if (UDAGameInstance* GameInstance = Cast<UDAGameInstance>(UGameplayStatics::GetGameInstance(this)))
     {
         if (GameInstance->bShouldRestorePlayer)
@@ -45,7 +45,6 @@ ADAPlayerCharacter::ADAPlayerCharacter(const FObjectInitializer& ObjInit) : Supe
 
     // Spring arm for third-person camera
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
-    check(CameraBoom);
     CameraBoom->SetupAttachment(RootComponent);
     CameraBoom->TargetArmLength = CameraBoomLenghtDefault;
     CameraBoom->SocketOffset = FVector(0.f, 40.f, 65.f);
@@ -60,7 +59,6 @@ ADAPlayerCharacter::ADAPlayerCharacter(const FObjectInitializer& ObjInit) : Supe
     // -- Interaction system --
 
     InteractComponent = CreateDefaultSubobject<UDAInteractComponent>(TEXT("InteractComponent"));
-    check(InteractComponent);
 
     // Bind interaction events
     InteractComponent->OnEntered.AddUObject(this, &ThisClass::OnEnteredInteractingActor);
@@ -74,23 +72,19 @@ ADAPlayerCharacter::ADAPlayerCharacter(const FObjectInitializer& ObjInit) : Supe
 
     // Gun scene component where gun will be attached
     GunEquipmentSceneComponent = CreateDefaultSubobject<USceneComponent>(TEXT("GunEquipmentSceneComponent"));
-    check(GunEquipmentSceneComponent);
     GunEquipmentSceneComponent->SetupAttachment(GetMesh());
 
     // Gun equipment logic
     GunEquipmentCompnonent = CreateDefaultSubobject<UDAGunEquipmentComponent>(TEXT("GunEquipmentCompnonent"));
-    check(GunEquipmentCompnonent);
     GunEquipmentCompnonent->SetEquippedSceneComponent(GunEquipmentSceneComponent);
 
     // Scene component for usable items (medkits, etc.)
     UsableEquipmentSceneComponent = CreateDefaultSubobject<USceneComponent>(TEXT("UsableEquipmentSceneComponent"));
-    check(UsableEquipmentSceneComponent);
     UsableEquipmentSceneComponent->SetupAttachment(GetMesh());
 
     // Medicine equipment logic
     MedicineEquipmentComponent =
         CreateDefaultSubobject<UDAMedicineEquipmentComponent>(TEXT("MedicineEquipmentComponent"));
-    check(MedicineEquipmentComponent);
     MedicineEquipmentComponent->SetEquippedSceneComponent(UsableEquipmentSceneComponent);
 
     // Register all equipment components

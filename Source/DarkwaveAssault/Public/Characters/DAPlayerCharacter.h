@@ -41,13 +41,13 @@ protected:
     UPROPERTY(EditDefaultsOnly, Category = "Components")
     UDAInteractComponent* InteractComponent;
 
-    UPROPERTY(EditDefaultsOnly, Category = "Components")
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
     UDAAimingComponent* AimingComponent;
 
     UPROPERTY(EditDefaultsOnly, Category = "Components")
     UDAEquipmentComponent* EquipmentComponent;
 
-    UPROPERTY(EditDefaultsOnly, Category = "Components")
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
     UDAGunEquipmentComponent* GunEquipmentCompnonent;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Components")
@@ -70,7 +70,7 @@ protected:
 
     virtual void BeginPlay() override;
 
-    bool SetOrientRotationToMovement(bool InCharacterRotateTowardsDirection);
+    bool SetOrientRotationToMovement(bool InCharacterOrientRotationToMovement);
 
     bool bIsRunning = false;
 

@@ -3,16 +3,18 @@
 #include "WorldObjects/Bullets/DABullet.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetMathLibrary.h"
 
 ADABullet::ADABullet() : Super()
 {
     StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticMeshComponent"));
     SetRootComponent(StaticMeshComponent);
+    StaticMeshComponent->bReturnMaterialOnMove = true;
 
     SetActorEnableCollision(false);
+
     ProjectileMovementComponent =
         CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileMovementComponent"));
-    check(ProjectileMovementComponent);
     ProjectileMovementComponent->SetAutoActivate(false);
     ProjectileMovementComponent->bRotationFollowsVelocity = true;
 }
@@ -44,7 +46,14 @@ void ADABullet::OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor, UPrimiti
         ProjectileMovementComponent->Deactivate();
         StaticMeshComponent->SetNotifyRigidBodyCollision(false);
         UGameplayStatics::ApplyDamage(OtherActor, DamageAmount, InstigatorController, InstigatorPawn, nullptr);
-        UGameplayStatics::PlaySoundAtLocation(this, HitSound, GetActorLocation());
+        UGameplayStatics::PlaySoundAtLocation(this, HitSound, Hit.Location);
+
+        const UPhysicalMaterial* PhysicalMaterial = Hit.PhysMaterial.Get();
+        UParticleSystem* Particle =
+            Particles.Contains(PhysicalMaterial) ? Particles[PhysicalMaterial] : DefaultParticle;
+        const FRotator ParticleRotation = FRotationMatrix::MakeFromZ(Hit.Normal).Rotator();
+
+        UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), Particle, Hit.Location, ParticleRotation);
     }
 
     Destroy();

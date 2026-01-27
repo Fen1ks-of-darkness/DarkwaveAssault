@@ -16,14 +16,12 @@ ADAAIEnemyController::ADAAIEnemyController() : Super()
     PatrolAIComponent = CreateDefaultSubobject<UDAPatrolComponent>(TEXT("PatrolAIComponent"));
 
     AttackComponent = CreateDefaultSubobject<UDAAttackComponent>(TEXT("AttackComponent"));
-    check(AttackComponent);
     AttackComponent->OnLoseSight.AddUObject(this, &ThisClass::OnLoseSight);
 
     UAISenseConfig_Sight* SightSense = CreateDefaultSubobject<UAISenseConfig_Sight>(TEXT("SightConfig"));
     SightSense->DetectionByAffiliation.bDetectNeutrals = true;
 
     AIPerceptionComponent = CreateDefaultSubobject<UAIPerceptionComponent>(TEXT("AIPerceptionComponent"));
-    check(AIPerceptionComponent);
     AIPerceptionComponent->ConfigureSense(*SightSense);
     AIPerceptionComponent->OnTargetPerceptionUpdated.AddDynamic(this, &ThisClass::OnTargetPerceptionUpdated);
 }

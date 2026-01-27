@@ -22,15 +22,21 @@ protected:
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Components");
     UStaticMeshComponent* StaticMeshComponent;
 
-    UPROPERTY(EditDefaultsOnly, Category = "Settings|Speed",
-              meta = (ClampMin = "0", UIMin = "0", Units = "CentimetersPerSecond"))
-    float Speed = 25000.0f;
+    UPROPERTY(VisibleAnywhere, Category = "Components")
+    UProjectileMovementComponent* ProjectileMovementComponent;
 
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Sounds")
     USoundBase* HitSound;
 
-    UPROPERTY(VisibleAnywhere, Category = "Components")
-    UProjectileMovementComponent* ProjectileMovementComponent;
+    UPROPERTY(EditDefaultsOnly, Category = "Settings|Particles")
+    TMap<UPhysicalMaterial*, UParticleSystem*> Particles;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Settings|Particles")
+    UParticleSystem* DefaultParticle;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Settings|Speed",
+              meta = (ClampMin = "0", UIMin = "0", Units = "CentimetersPerSecond"))
+    float Speed = 25000.0f;
 
     UFUNCTION()
     void OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse,

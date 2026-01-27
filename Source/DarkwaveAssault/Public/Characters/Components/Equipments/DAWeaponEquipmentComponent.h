@@ -17,6 +17,9 @@ class DARKWAVEASSAULT_API UDAWeaponEquipmentComponent : public UDAEquipmentCompo
     GENERATED_BODY()
 
 public:
+    UPROPERTY(BlueprintReadOnly, Category = "Setting")
+    ADAWeapon* Weapon;
+
     FOnEquippedWeaponChanged& OnEquippedWeaponChanged();
     FOnUnEquippedWeapon& OnUnEquippedWeapon();
 
@@ -28,6 +31,4 @@ protected:
 private:
     FOnEquippedWeaponChanged EquippedWeaponChangedEvent;
     FOnUnEquippedWeapon UnEquippedWeaponEvent;
-
-    ADAWeapon* Weapon;
 };

@@ -26,6 +26,9 @@ public:
     UPROPERTY(BlueprintReadWrite, Category = "Settings|Magazine")
     int32 CurrentAmmoInMagazine = 0;
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Settings")
+    USkeletalMeshComponent* SkeletalMeshComponent;
+
     UPROPERTY()
     UDAAimingComponent* AimingComponent;
 
@@ -40,17 +43,38 @@ public:
     FOnMagazineAmmo& OnMagazineAmmoEvent();
 
 protected:
-    UPROPERTY(VisibleAnywhere, Category = "Settings")
-    USkeletalMeshComponent* SkeletalMeshComponent;
-
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Main")
     TSubclassOf<ADABullet> GunBulletClass;
 
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Bullet")
     FName GunBulletSocketName;
 
+    UPROPERTY(EditDefaultsOnly, Category = "Settings|Particles")
+    UParticleSystem* WeaponParticle;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Settings|Particles")
+    FRotator RotateParticle;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Settings|Particles")
+    FVector LocateParticle;
+
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Bullet")
     FName GunBulletRowName;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Settings|Recoil")
+    float RecoilMulti = 0.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Settings|Recoil")
+    float SideRecoilMulti = 0.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Settings|Recoil")
+    float KickbackMulti = 0.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Settings|Recoil")
+    float KicksideMulti = 0.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Settings|Recoil")
+    float KickupMulti = 0.0f;
 
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Sounds")
     USoundBase* FireSound;
@@ -58,11 +82,11 @@ protected:
     UPROPERTY(EditDefaultsOnly, Category = "Settings|Sounds")
     USoundBase* ReloadSound;
 
-    UPROPERTY()
-    ADABullet* Bullet;
-
     UPROPERTY(EditDefaultsOnly, Category = "Settings")
     float FireRate = 0.1f;
+
+    UPROPERTY()
+    ADABullet* Bullet;
 
     virtual void BeginPlay() override;
 

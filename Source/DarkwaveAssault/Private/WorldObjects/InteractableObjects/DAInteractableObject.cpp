@@ -17,7 +17,6 @@ ADAInteractableObject::ADAInteractableObject()
     SetRootComponent(StaticMeshComponent);
 
     InteractWidgetComponent = CreateDefaultSubobject<UDAInteractWidgetComponent>(TEXT("InteractWidgetComponent"));
-    check(InteractWidgetComponent);
     InteractWidgetComponent->SetupAttachment(StaticMeshComponent);
 }
 

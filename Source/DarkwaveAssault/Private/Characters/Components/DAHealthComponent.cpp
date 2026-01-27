@@ -25,8 +25,10 @@ void UDAHealthComponent::AddHealth(const float AddHealth)
 void UDAHealthComponent::ReduceHealth(const float ReduceHealth)
 {
     if (bIsDead) return;
+
     CurrentHealth = FMath::Clamp(CurrentHealth - ReduceHealth, 0.0f, MaxHealth);
     OnHealthChanged.Broadcast();
+
     if (FMath::IsNearlyZero(CurrentHealth))
     {
         bIsDead = true;

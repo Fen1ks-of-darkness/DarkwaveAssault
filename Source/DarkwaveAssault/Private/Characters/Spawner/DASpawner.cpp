@@ -18,7 +18,6 @@ void ADASpawner::BeginPlay()
 ADASpawner::ADASpawner()
 {
     BoxComponent = CreateDefaultSubobject<UBoxComponent>(TEXT("BoxComponent"));
-    check(BoxComponent);
     SetRootComponent(BoxComponent);
     BoxComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }

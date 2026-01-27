@@ -13,7 +13,6 @@ ADACharacter::ADACharacter(const FObjectInitializer& ObjInit)
     : Super(ObjInit.SetDefaultSubobjectClass<UDACharacterMovementComponent>(CharacterMovementComponentName))
 {
     HealthComponent = CreateDefaultSubobject<UDAHealthComponent>(TEXT("HealthComponent"));
-    check(HealthComponent);
     HealthComponent->OnDead.AddUObject(this, &ThisClass::Dead);
 
     InventoryComponent = CreateDefaultSubobject<UDAInventoryComponent>(TEXT("InventoryComponent"));
